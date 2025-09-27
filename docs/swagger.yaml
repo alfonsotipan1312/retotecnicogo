@@ -1,0 +1,165 @@
+basePath: /api/v1
+definitions:
+  models.Feriado:
+    description: Estructura que representa un feriado con toda su información
+    properties:
+      extra:
+        description: Información adicional
+        example: Feriado nacional
+        type: string
+      fecha:
+        description: Fecha del feriado
+        example: "2024-01-01T00:00:00Z"
+        type: string
+      inalienable:
+        description: Si es inalienable
+        example: true
+        type: boolean
+      telefono:
+        description: Teléfono de contacto
+        example: +593 989872938
+        type: string
+      tipo:
+        description: Tipo de feriado
+        example: Civil
+        type: string
+      titulo:
+        description: Título del feriado
+        example: Año Nuevo
+        type: string
+    type: object
+  models.FeriadosResponse:
+    description: Respuesta que contiene la lista de feriados y el total
+    properties:
+      feriados:
+        description: Lista de feriados
+        items:
+          $ref: '#/definitions/models.Feriado'
+        type: array
+      total:
+        description: Total de feriados
+        example: 10
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@swagger.io
+    name: Soporte API
+    url: http://www.swagger.io/support
+  description: API para consultar feriados de Chile con filtros por tipo, fecha y
+    soporte para JSON/XML
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: API de Feriados
+  version: "1.0"
+paths:
+  /feriados:
+    get:
+      consumes:
+      - application/json
+      - text/xml
+      description: Obtiene la lista de feriados con filtros opcionales por tipo y
+        rango de fechas
+      parameters:
+      - description: 'Tipo de feriado (ej: Civil, Religioso)'
+        in: query
+        name: tipo
+        type: string
+      - description: 'Fecha de inicio (formato: YYYY-MM-DD)'
+        in: query
+        name: fecha_inicio
+        type: string
+      - description: 'Fecha de fin (formato: YYYY-MM-DD)'
+        in: query
+        name: fecha_fin
+        type: string
+      produces:
+      - application/json
+      - text/xml
+      responses:
+        "200":
+          description: Lista de feriados
+          schema:
+            $ref: '#/definitions/models.FeriadosResponse'
+        "400":
+          description: Error de validación
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Error interno del servidor
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Obtener feriados
+      tags:
+      - feriados
+  /feriados/estadisticas:
+    get:
+      consumes:
+      - application/json
+      - text/xml
+      description: Devuelve métricas y estadísticas sobre los feriados disponibles
+      produces:
+      - application/json
+      - text/xml
+      responses:
+        "200":
+          description: Estadísticas de feriados
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Error interno del servidor
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Obtener estadísticas de feriados
+      tags:
+      - estadisticas
+  /feriados/tipos:
+    get:
+      consumes:
+      - application/json
+      - text/xml
+      description: Devuelve la lista de tipos de feriados disponibles en el sistema
+      produces:
+      - application/json
+      - text/xml
+      responses:
+        "200":
+          description: Lista de tipos de feriados
+          schema:
+            additionalProperties: true
+            type: object
+        "500":
+          description: Error interno del servidor
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Obtener tipos de feriados
+      tags:
+      - feriados
+  /health:
+    get:
+      consumes:
+      - application/json
+      description: Endpoint de health check para verificar el estado del servicio
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Estado del servicio
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Verificar salud del servicio
+      tags:
+      - health
+schemes:
+- http
+- https
+swagger: "2.0"

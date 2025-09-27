@@ -1,0 +1,45 @@
+# Binarios para programas y plugins
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Archivos de test, especialmente los que generan cobertura
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Archivos de Go workspace
+go.work
+go.work.sum
+
+# Directorio de dependencias
+vendor/
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de logs
+*.log
+
+# Archivos temporales
+tmp/
+temp/
+
+# Archivos de configuración local
+.env
+.env.local
+.env.*.local
+
+# Archivos de Docker
+.dockerignore
